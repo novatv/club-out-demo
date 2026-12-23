@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a070d">
+<title>DEMO · Propuesta de web · Club OUT Amsterdam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<p class="proposal" data-t="proposal">DEMO · Propuesta de diseño para Club OUT · no es la web oficial</p>
+
+<header class="nav">
+  <a href="#top" class="brand" aria-label="Club OUT Amsterdam"><img src="assets/logo.png" alt="Latin Club OUT Amsterdam" width="1462" height="884"></a>
+  <nav>
+    <a href="#agenda" data-t="nAgenda">Agenda</a>
+    <a href="#mesas" data-t="nTables">Mesas</a>
+    <a href="#fotos" data-t="nPhotos">Fotos</a>
+    <a href="#visita" data-t="nVisit">Visítanos</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Idioma">
+    <button data-lang="es">ES</button><button data-lang="nl">NL</button><button data-lang="en">EN</button>
+  </div>
+  <a href="#agenda" class="btn small" data-t="tickets">Entradas</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="screen">
+    <video id="heroVideo" src="assets/hero.mp4" poster="assets/hero.jpg" autoplay muted loop playsinline preload="auto"></video>
+    <div class="ctrls">
+      <button id="playBtn" type="button" aria-label="Pausar vídeo">❚❚</button>
+      <button id="soundBtn" type="button" data-t="soundOn">Activar sonido</button>
+    </div>
+  </div>
+  <div class="hero-copy">
+    <h1 data-t="h1">La noche latina<br>de Leidseplein</h1>
+    <p data-t="lead">Reggaetón, dembow, salsa, bachata y vallenato. De miércoles a domingo desde las 22:00.</p>
+    <div class="actions">
+      <a href="#agenda" class="btn" data-t="buy">Comprar entradas</a>
+      <a href="#mesas" class="btn ghost" data-t="bookTable">Reservar mesa</a>
+    </div>
+  </div>
+  <a class="next" id="next" target="_blank" rel="noopener"></a>
+</section>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>Reggaetón</span><span>Dembow</span><span>Salsa</span><span>Bachata</span><span>Merengue</span><span>Vallenato</span>
+  <span>Reggaetón</span><span>Dembow</span><span>Salsa</span><span>Bachata</span><span>Merengue</span><span>Vallenato</span>
+</div></div>
+
+<section id="agenda" class="wrap">
+  <h2 data-t="agendaH">Próximas fiestas</h2>
+  <!-- incrustación oficial de Fourvenues, la misma que usa la web del club -->
+  <div id="fvLive"><script src="https://www.fourvenues.com/assets/iframe/club-out1?autoscroll=false"></script></div>
+  <div id="fallback">
+  <div class="filters" role="group">
+    <button data-f="all" class="on" data-t="fAll">Todas</button>
+    <button data-f="weekend" data-t="fWeekend">Fin de semana</button>
+    <button data-f="holiday" data-t="fHoliday">Navidad y Año Nuevo</button>
+  </div>
+  <ol class="events" id="events"></ol>
+  </div>
+</section>
+
+<section id="mesas" class="wrap tables">
+  <div class="tables-photo reveal"><img src="assets/foto5.jpg" alt="Grupo en una mesa de Club OUT" loading="lazy"></div>
+  <div class="reveal">
+    <h2 data-t="tablesH">Tu mesa, sin formularios eternos</h2>
+    <p data-t="tablesP">Elige mesa, fecha y personas. El mensaje queda escrito para enviarlo por WhatsApp.</p>
+    <fieldset class="picker">
+      <legend class="sr" data-t="tableType">Tipo de mesa</legend>
+      <label><input type="radio" name="mesa" value="high" checked><span><b data-t="high">Mesa alta</b><em>€180</em><small data-t="incl">4 personas · 1 botella y refrescos</small></span></label>
+      <label><input type="radio" name="mesa" value="sofa"><span><b data-t="sofa">Mesa con sofá</b><em>€200</em><small data-t="incl">4 personas · 1 botella y refrescos</small></span></label>
+    </fieldset>
+    <div class="row">
+      <label><span data-t="party">Fiesta</span><select id="selEvent"></select></label>
+      <label><span data-t="people">Personas</span><input id="people" type="number" min="1" max="30" value="4"></label>
+    </div>
+    <button class="btn" id="msgBtn" type="button" data-t="prepare">Preparar mensaje</button>
+    <div class="bubble" id="bubble" hidden><p id="bubbleText"></p><small data-t="demoMsg">Demo: aquí no se envía nada. En la web final se abre el WhatsApp del club con este texto.</small></div>
+    <p class="terms" data-t="terms">Señal de €100 · mesa guardada hasta la 01:00 · entradas no incluidas · el precio puede variar según la fiesta.</p>
+  </div>
+</section>
+
+<section class="film">
+  <div class="wrap">
+    <h2 data-t="filmH">Así se vive dentro</h2>
+    <div class="player reveal">
+      <video id="after" src="assets/aftermovie.mp4" poster="assets/after.jpg" playsinline preload="none"></video>
+      <button type="button" id="afterPlay" aria-label="Reproducir aftermovie">▶</button>
+    </div>
+  </div>
+</section>
+
+<section id="fotos" class="wrap">
+  <h2 data-t="photosH">La pista</h2>
+  <div class="gallery" id="gallery">
+    <button class="tall reveal"><img src="assets/foto1.jpg" alt="Bailando en Club OUT" loading="lazy"></button>
+    <button class="wide reveal"><img src="assets/foto7.jpg" alt="Pista llena" loading="lazy"></button>
+    <button class="reveal"><img src="assets/foto3.jpg" alt="Amigos en la barra" loading="lazy"></button>
+    <button class="reveal"><img src="assets/foto6.jpg" alt="Pareja bailando" loading="lazy"></button>
+    <button class="reveal"><img src="assets/foto2.jpg" alt="Noche de fiesta" loading="lazy"></button>
+    <button class="reveal"><img src="assets/foto4.jpg" alt="Selfie en la pista" loading="lazy"></button>
+  </div>
+</section>
+
+<section id="visita" class="wrap visit">
+  <div class="reveal">
+    <h2 data-t="visitH">Cómo llegar</h2>
+    <address>Lange Leidsedwarsstraat 45-1<br>1017 NG Amsterdam</address>
+    <p data-t="near">A un paso de Leidseplein: tranvía y bus nocturno.</p>
+    <div class="actions">
+      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Lange%20Leidsedwarsstraat%2045-1%2C%201017%20NG%20Amsterdam" data-t="route">Ver ruta</a>
+      <a class="btn ghost" href="mailto:info@cluboutamsterdam.nl">info@cluboutamsterdam.nl</a>
+    </div>
+  </div>
+  <dl class="facts reveal">
+    <div><dt data-t="kHours">Horario</dt><dd data-t="vHours">Miércoles a domingo, normalmente desde las 22:00. Lunes y martes solo eventos especiales.</dd></div>
+    <div><dt data-t="kAge">Edad</dt><dd data-t="vAge">18+. Documento original con foto, no vale copia ni foto en el móvil.</dd></div>
+    <div><dt data-t="kDress">Dresscode</dt><dd data-t="vDress">Sin ropa deportiva ni chanclas.</dd></div>
+    <div><dt data-t="kPay">Dentro</dt><dd data-t="vPay">Tarjeta o efectivo. Guardarropa disponible. Con sello o pulsera puedes salir y volver.</dd></div>
+    <div><dt data-t="kPark">Aparcar</dt><dd data-t="vPark">Q-Park Byzantium a pie. Parking de bicis Leidseplein abierto 24 h.</dd></div>
+  </dl>
+</section>
+</main>
+
+<footer>
+  <img src="assets/logo.png" alt="" width="1462" height="884" loading="lazy">
+  <p><a href="https://www.instagram.com/outlatinamsterdam/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@outlatinamsterdam" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/cluboutamsterdam" target="_blank" rel="noopener">Facebook</a></p>
+  <small data-t="foot">Propuesta no oficial. Textos, fotos, vídeo y logo pertenecen a Club OUT Amsterdam y se usan solo para presentar esta idea.</small>
+</footer>
+
+<div class="dock">
+  <a href="#agenda" class="main" data-t="tickets">Entradas</a>
+  <a href="#mesas" data-t="nTables">Mesas</a>
+  <a href="#visita" data-t="route">Ver ruta</a>
+</div>
+
+<dialog id="lightbox"><button type="button" aria-label="Cerrar">✕</button></dialog>
+<script src="app.js"></script>
+</body>
+</html>
