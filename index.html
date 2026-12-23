@@ -10,6 +10,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<style>
+html.locked body>*:not(#gate){display:none!important}
+#gate{display:none}
+html.locked #gate{display:grid;place-items:center;position:fixed;inset:0;z-index:9999;background:#0d0a0f;color:#fff;font-family:system-ui,sans-serif;padding:24px;text-align:center}
+#gate form{display:grid;gap:14px;width:min(320px,100%)}
+#gate input,#gate button{font:inherit;font-size:20px;padding:14px;border-radius:12px;border:1px solid #444;text-align:center}
+#gate input{background:#17121b;color:#fff}
+#gate button{background:#ee3f74;border:0;color:#fff;font-weight:700;cursor:pointer}
+#gate p{min-height:1.2em;margin:0;color:#ff8aa8}
+</style>
+<script>if(sessionStorage.getItem('demo-ok')!=='1')document.documentElement.className+=' locked'</script>
 </head>
 <body>
 <p class="proposal" data-t="proposal">DEMO · Propuesta de diseño para Club OUT · no es la web oficial</p>
@@ -143,5 +154,7 @@
 
 <dialog id="lightbox"><button type="button" aria-label="Cerrar">✕</button></dialog>
 <script src="app.js"></script>
+<div id="gate"><form><strong>DEMO · Club OUT</strong><input type="password" inputmode="numeric" autocomplete="off" aria-label="Código" placeholder="Código"><button>Entrar</button><p role="alert"></p></form></div>
+<script>document.querySelector('#gate form').addEventListener('submit',async function(e){e.preventDefault();var i=this.querySelector('input');var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(i.value.trim()));var x=Array.from(new Uint8Array(b)).map(function(n){return n.toString(16).padStart(2,'0')}).join('');if(x==='4cc3f2f0648db654bcd64b62905e077ddf06e339050dd391c5c853799461c525'){sessionStorage.setItem('demo-ok','1');location.reload()}else{this.querySelector('p').textContent='Código incorrecto';i.value=''}})</script>
 </body>
 </html>
